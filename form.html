@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>University Admission Form</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>moniques  University</h1>
+  <p>Undergraduate Admission Application Form</p>
+</header>
+
+<div class="container">
+  <div id="success"></div>
+
+  <form id="admissionForm" novalidate>
+
+    <!-- Personal Information -->
+    <fieldset>
+      <legend>1. Personal Information</legend>
+      <div class="grid">
+        <div class="field">
+          <label for="firstName">First Name <span class="req">*</span></label>
+          <input type="text" id="firstName" name="firstName" required>
+          <span class="error-msg"></span>
+        </div>
+        <div class="field">
+          <label for="lastName">Last Name <span class="req">*</span></label>
+          <input type="text" id="lastName" name="lastName" required>
+          <span class="error-msg"></span>
+        </div>
+        <div class="field">
+          <label for="dob">Date of Birth <span class="req">*</span></label>
+          <input type="date" id="dob" name="dob" required>
+          <span class="error-msg"></span>
+        </div>
+        <div class="field">
+          <label>Gender <span class="req">*</span></label>
+          <div class="radio-group">
+            <label><input type="radio" name="gender" value="Male" required> Male</label>
+            <label><input type="radio" name="gender" value="Female"> Female</label>
+            <label><input type="radio" name="gender" value="Other"> Other</label>
+          </div>
+          <span class="error-msg"></span>
+        </div>
+        <div class="field">
+          <label for="nationality">Nationality <span class="req">*</span></label>
+          <input type="text" id="nationality" name="nationality" required>
+          <span class="error-msg"></span>
+        </div>
+        <div class="field">
+          <label for="idNumber">National ID / Passport No. <span class="req">*</span></label>
+          <input type="text" id="idNumber" name="idNumber" required>
+          <span class="error-msg"></span>
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- Contact -->
+    <fieldset>
+      <legend>2. Contact Details</legend>
+      <div class="grid">
+        <div class="field">
+          <label for="email">Email Address <span class="req">*</span></label>
+          <input type="email" id="email" name="email" required>
+          <span class="error-msg"></span>
+        </div>
+        <div class="field">
+          <label for="phone">Phone Number <span class="req">*</span></label>
+          <input type="tel" id="phone" name="phone" placeholder="+254 700 000000" required>
+          <span class="error-msg"></span>
+        </div>
+        <div class="field full">
+          <label for="address">Postal / Residential Address <span class="req">*</span></label>
+          <textarea id="address" name="address" rows="2" required></textarea>
+          <span class="error-msg"></span>
+        </div>
+        <div class="field">
+          <label for="city">City / Town <span class="req">*</span></label>
+          <input type="text" id="city" name="city" required>
+          <span class="error-msg"></span>
+        </div>
+        <div class="field">
+          <label for="country">Country <span class="req">*</span></label>
+          <input type="text" id="country" name="country" required>
+          <span class="error-msg"></span>
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- Academic -->
+    <fieldset>
+      <legend>3. Academic Background</legend>
+      <div class="grid">
+        <div class="field full">
+          <label for="school">Previous School / Institution <span class="req">*</span></label>
+          <input type="text" id="school" name="school" required>
+          <span class="error-msg"></span>
+        </div>
+        <div class="field">
+          <label for="qualification">Highest Qualification <span class="req">*</span></label>
+          <select id="qualification" name="qualification" required>
+            <option value="">-- Select --</option>
+            <option>High School Certificate (KCSE / A-Level / IB)</option>
+            <option>Diploma</option>
+            <option>Bachelor's Degree</option>
+            <option>Other</option>
+          </select>
+          <span class="error-msg"></span>
+        </div>
+        <div class="field">
+          <label for="gradYear">Year of Completion <span class="req">*</span></label>
+          <input type="number" id="gradYear" name="gradYear" min="1980" max="2030" required>
+          <span class="error-msg"></span>
+        </div>
+        <div class="field">
+          <label for="grade">Final Grade / GPA / Points <span class="req">*</span></label>
+          <input type="text" id="grade" name="grade" required>
+          <span class="error-msg"></span>
+        </div>
+        <div class="field">
+          <label for="transcript">Upload Transcript / Certificate</label>
+          <input type="file" id="transcript" name="transcript" accept=".pdf,.jpg,.jpeg,.png">
+          <span class="error-msg"></span>
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- Program -->
+    <fieldset>
+      <legend>4. Program Selection</legend>
+      <div class="grid">
+        <div class="field">
+          <label for="faculty">Faculty <span class="req">*</span></label>
+          <select id="faculty" name="faculty" required>
+            <option value="">-- Select Faculty --</option>
+            <option value="engineering">Engineering &amp; Technology</option>
+            <option value="science">Science</option>
+            <option value="business">Business &amp; Economics</option>
+            <option value="arts">Arts &amp; Humanities</option>
+            <option value="health">Health Sciences</option>
+            <option value="education">Education</option>
+          </select>
+          <span class="error-msg"></span>
+        </div>
+        <div class="field">
+          <label for="course">First Choice Program <span class="req">*</span></label>
+          <select id="course" name="course" required disabled>
+            <option value="">-- Select faculty first --</option>
+          </select>
+          <span class="error-msg"></span>
+        </div>
+        <div class="field">
+          <label for="secondChoice">Second Choice Program</label>
+          <input type="text" id="secondChoice" name="secondChoice">
+        </div>
+        <div class="field">
+          <label for="intake">Intake <span class="req">*</span></label>
+          <select id="intake" name="intake" required>
+            <option value="">-- Select --</option>
+            <option>January</option>
+            <option>May</option>
+            <option>September</option>
+          </select>
+          <span class="error-msg"></span>
+        </div>
+        <div class="field full">
+          <label>Mode of Study <span class="req">*</span></label>
+          <div class="radio-group">
+            <label><input type="radio" name="mode" value="Full-time" required> Full-time</label>
+            <label><input type="radio" name="mode" value="Part-time"> Part-time</label>
+            <label><input type="radio" name="mode" value="Online"> Online</label>
+          </div>
+          <span class="error-msg"></span>
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- Guardian -->
+    <fieldset>
+      <legend>5. Parent / Guardian / Emergency Contact</legend>
+      <div class="grid">
+        <div class="field">
+          <label for="guardianName">Full Name <span class="req">*</span></label>
+          <input type="text" id="guardianName" name="guardianName" required>
+          <span class="error-msg"></span>
+        </div>
+        <div class="field">
+          <label for="relationship">Relationship <span class="req">*</span></label>
+          <input type="text" id="relationship" name="relationship" required>
+          <span class="error-msg"></span>
+        </div>
+        <div class="field">
+          <label for="guardianPhone">Phone Number <span class="req">*</span></label>
+          <input type="tel" id="guardianPhone" name="guardianPhone" required>
+          <span class="error-msg"></span>
+        </div>
+        <div class="field">
+          <label for="guardianEmail">Email</label>
+          <input type="email" id="guardianEmail" name="guardianEmail">
+          <span class="error-msg"></span>
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- Statement -->
+    <fieldset>
+      <legend>6. Personal Statement</legend>
+      <div class="field">
+        <label for="statement">Why do you want to join this program? <span class="req">*</span></label>
+        <textarea id="statement" name="statement" rows="5" maxlength="1000" required></textarea>
+        <span class="error-msg"></span>
+      </div>
+    </fieldset>
+
+    <!-- Declaration -->
+    <fieldset>
+      <legend>7. Declaration</legend>
+      <div class="field">
+        <label class="checkbox">
+          <input type="checkbox" id="declaration" name="declaration" required>
+          <span>I declare that the information provided is true and complete to the best of my knowledge. <span class="req">*</span></span>
+        </label>
+        <span class="error-msg"></span>
+      </div>
+    </fieldset>
+
+    <div class="buttons">
+      <button type="reset" class="btn-reset">Reset</button>
+      <button type="submit" class="btn-submit">Submit Application</button>
+    </div>
+  </form>
+</div>
+
+<script>
+  // Programs per faculty
+  const programs = {
+    engineering: ["Civil Engineering", "Electrical Engineering", "Mechanical Engineering", "Computer Science", "Software Engineering"],
+    science: ["Mathematics", "Physics", "Chemistry", "Biology", "Statistics"],
+    business: ["Business Administration", "Economics", "Accounting", "Finance", "Marketing"],
+    arts: ["English Literature", "History", "Philosophy", "Journalism", "Languages"],
+    health: ["Nursing", "Pharmacy", "Public Health", "Medical Laboratory Science"],
+    education: ["Primary Education", "Secondary Education", "Early Childhood Education", "Educational Psychology"]
+  };
+
+  const form = document.getElementById("admissionForm");
+  const faculty = document.getElementById("faculty");
+  const course = document.getElementById("course");
+  const success = document.getElementById("success");
+
+  // Populate programs when faculty changes
+  faculty.addEventListener("change", () => {
+    course.innerHTML = '<option value="">-- Select Program --</option>';
+    const list = programs[faculty.value] || [];
+    list.forEach(p => {
+      const opt = document.createElement("option");
+      opt.value = p;
+      opt.textContent = p;
+      course.appendChild(opt);
+    });
+    course.disabled = list.length === 0;
+  });
+
+  // Date of birth: must be at least 16 years old
+  const dob = document.getElementById("dob");
+  const maxDob = new Date();
+  maxDob.setFullYear(maxDob.getFullYear() - 16);
+  dob.max = maxDob.toISOString().split("T")[0];
+
+  function showError(el, msg) {
+    const holder = el.closest(".field");
+    const err = holder.querySelector(".error-msg");
+    if (err) err.textContent = msg;
+    if (el.classList) el.classList.toggle("invalid", !!msg);
+  }
+
+  function validateField(el) {
+    let msg = "";
+    const value = el.value.trim();
+
+    if (el.type === "radio") {
+      const checked = form.querySelector(`input[name="${el.name}"]:checked`);
+      if (!checked) msg = "Please select an option.";
+      showError(el, msg);
+      return !msg;
+    }
+    if (el.type === "checkbox") {
+      if (!el.checked) msg = "You must accept the declaration.";
+      showError(el, msg);
+      return !msg;
+    }
+    if (el.required && !value) {
+      msg = "This field is required.";
+    } else if (el.type === "email" && value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+      msg = "Enter a valid email address.";
+    } else if (el.type === "tel" && value && !/^[+\d][\d\s-]{7,}$/.test(value)) {
+      msg = "Enter a valid phone number.";
+    } else if (el.type === "file" && el.files[0] && el.files[0].size > 2 * 1024 * 1024) {
+      msg = "File must be smaller than 2MB.";
+    }
+    showError(el, msg);
+    return !msg;
+  }
+
+  // Live validation
+  form.querySelectorAll("input, select, textarea").forEach(el => {
+    el.addEventListener("blur", () => validateField(el));
+    el.addEventListener("input", () => { if (el.classList.contains("invalid")) validateField(el); });
+  });
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    let valid = true;
+    let firstInvalid = null;
+
+    const checkedRadios = new Set();
+    form.querySelectorAll("input, select, textarea").forEach(el => {
+      if (el.type === "radio") {
+        if (checkedRadios.has(el.name)) return;
+        checkedRadios.add(el.name);
+      }
+      if (!el.disabled && !validateField(el)) {
+        valid = false;
+        if (!firstInvalid) firstInvalid = el;
+      }
+    });
+
+    if (!valid) {
+      firstInvalid.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+
+    // Collect data (replace this with a fetch() to your backend)
+    const data = Object.fromEntries(new FormData(form).entries());
+    delete data.transcript;
+    console.log("Application data:", data);
+
+    const refNo = "ADM-" + new Date().getFullYear() + "-" + Math.floor(100000 + Math.random() * 900000);
+    success.style.display = "block";
+    success.innerHTML = `<h2>Application Submitted!</h2>
+      <p>Thank you, <strong>${data.firstName} ${data.lastName}</strong>.</p>
+      <p>Your reference number is <strong>${refNo}</strong>.</p>`;
+    success.scrollIntoView({ behavior: "smooth" });
+    form.reset();
+    course.disabled = true;
+    course.innerHTML = '<option value="">-- Select faculty first --</option>';
+  });
+
+  form.addEventListener("reset", () => {
+    form.querySelectorAll(".error-msg").forEach(e => e.textContent = "");
+    form.querySelectorAll(".invalid").forEach(e => e.classList.remove("invalid"));
+    success.style.display = "none";
+    course.disabled = true;
+    course.innerHTML = '<option value="">-- Select faculty first --</option>';
+  });
+</script>
+<link rel="stylesheet" href="style.css">
+</body>
+</html>
